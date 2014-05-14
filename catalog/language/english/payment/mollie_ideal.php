@@ -45,7 +45,7 @@ $_['msg_unknown']        = 'Your payment has not been received yet. We will send
 $_['heading_failed']     = 'Your payment has not been completed';
 $_['heading_unknown']    = 'Your payment is pending';
 $_['heading_error']      = 'An error occurred when setting up the payment.';
-$_['text_error']         = 'An erorr occurred when setting up the payment with Mollie:';
+$_['text_error']         = 'An error occurred when setting up the payment with Mollie:';
 $_['text_issuer']        = 'Select your bank:';
 
 // Response
@@ -55,3 +55,12 @@ $_['response_cancelled'] = 'The client has canceled the payment';
 $_['response_failed']    = 'Unfortunately something went wrong. Please retry the payment.';
 $_['response_expired']   = 'The payment has expired';
 $_['response_unknown']   = 'An unknown error occurred';
+
+// Methods
+$_['method_ideal']            = 'iDEAL';
+$_['method_creditcard']       = 'Creditcard';
+$_['method_mistercash']       = 'Mister Cash';
+$_['method_banktransfer']     = 'Bank transfer';
+$_['method_paypal']           = 'PayPal';
+$_['method_paysafecard']      = 'paysafecard';
+$_['method_minitix']          = 'MiniTix';
