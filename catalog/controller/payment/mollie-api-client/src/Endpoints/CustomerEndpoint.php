@@ -5,9 +5,11 @@ namespace Mollie\Api\Endpoints;
 use Mollie\Api\Exceptions\ApiException;
 use Mollie\Api\Resources\Customer;
 use Mollie\Api\Resources\CustomerCollection;
-class CustomerEndpoint extends \Mollie\Api\Endpoints\CollectionEndpointAbstract
+
+class CustomerEndpoint extends CollectionEndpointAbstract
 {
     protected $resourcePath = "customers";
+
     /**
      * Get the object that is used by this API endpoint. Every API endpoint uses one type of object.
      *
@@ -15,8 +17,9 @@ class CustomerEndpoint extends \Mollie\Api\Endpoints\CollectionEndpointAbstract
      */
     protected function getResourceObject()
     {
-        return new \Mollie\Api\Resources\Customer($this->client);
+        return new Customer($this->client);
     }
+
     /**
      * Get the collection object that is used by this API endpoint. Every API endpoint uses one type of collection object.
      *
@@ -27,8 +30,9 @@ class CustomerEndpoint extends \Mollie\Api\Endpoints\CollectionEndpointAbstract
      */
     protected function getResourceCollectionObject($count, $_links)
     {
-        return new \Mollie\Api\Resources\CustomerCollection($this->client, $count, $_links);
+        return new CustomerCollection($this->client, $count, $_links);
     }
+
     /**
      * Creates a customer in Mollie.
      *
@@ -42,6 +46,7 @@ class CustomerEndpoint extends \Mollie\Api\Endpoints\CollectionEndpointAbstract
     {
         return $this->rest_create($data, $filters);
     }
+
     /**
      * Retrieve a single customer from Mollie.
      *
@@ -56,6 +61,7 @@ class CustomerEndpoint extends \Mollie\Api\Endpoints\CollectionEndpointAbstract
     {
         return $this->rest_read($customerId, $parameters);
     }
+
     /**
      * Deletes the given Customer.
      *
@@ -72,6 +78,7 @@ class CustomerEndpoint extends \Mollie\Api\Endpoints\CollectionEndpointAbstract
     {
         return $this->rest_delete($customerId, $data);
     }
+
     /**
      * Retrieves a collection of Customers from Mollie.
      *

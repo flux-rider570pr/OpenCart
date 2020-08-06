@@ -6,10 +6,12 @@ use Mollie\Api\Exceptions\ApiException;
 use Mollie\Api\Resources\CurrentProfile;
 use Mollie\Api\Resources\Profile;
 use Mollie\Api\Resources\ProfileCollection;
-class ProfileEndpoint extends \Mollie\Api\Endpoints\CollectionEndpointAbstract
+
+class ProfileEndpoint extends CollectionEndpointAbstract
 {
     protected $resourcePath = "profiles";
-    protected $resourceClass = \Mollie\Api\Resources\Profile::class;
+    protected $resourceClass = Profile::class;
+
     /**
      * Get the object that is used by this API endpoint. Every API endpoint uses one type of object.
      *
@@ -19,6 +21,7 @@ class ProfileEndpoint extends \Mollie\Api\Endpoints\CollectionEndpointAbstract
     {
         return new $this->resourceClass($this->client);
     }
+
     /**
      * Get the collection object that is used by this API endpoint. Every API endpoint uses one type of collection object.
      *
@@ -29,8 +32,9 @@ class ProfileEndpoint extends \Mollie\Api\Endpoints\CollectionEndpointAbstract
      */
     protected function getResourceCollectionObject($count, $_links)
     {
-        return new \Mollie\Api\Resources\ProfileCollection($this->client, $count, $_links);
+        return new ProfileCollection($this->client, $count, $_links);
     }
+
     /**
      * Creates a Profile in Mollie.
      *
@@ -42,8 +46,9 @@ class ProfileEndpoint extends \Mollie\Api\Endpoints\CollectionEndpointAbstract
      */
     public function create(array $data = [], array $filters = [])
     {
-        return $this->rest_create($data, $filters);
+       return $this->rest_create($data, $filters);
     }
+
     /**
      * Retrieve a Profile from Mollie.
      *
@@ -57,11 +62,13 @@ class ProfileEndpoint extends \Mollie\Api\Endpoints\CollectionEndpointAbstract
      */
     public function get($profileId, array $parameters = [])
     {
-        if ($profileId === 'me') {
+        if($profileId === 'me') {
             return $this->getCurrent($parameters);
         }
+
         return $this->rest_read($profileId, $parameters);
     }
+
     /**
      * Retrieve the current Profile from Mollie.
      *
@@ -72,9 +79,11 @@ class ProfileEndpoint extends \Mollie\Api\Endpoints\CollectionEndpointAbstract
      */
     public function getCurrent(array $parameters = [])
     {
-        $this->resourceClass = \Mollie\Api\Resources\CurrentProfile::class;
+        $this->resourceClass = CurrentProfile::class;
+
         return $this->rest_read('me', $parameters);
     }
+
     /**
      * Delete a Profile from Mollie.
      *
@@ -91,6 +100,7 @@ class ProfileEndpoint extends \Mollie\Api\Endpoints\CollectionEndpointAbstract
     {
         return $this->rest_delete($profileId, $data);
     }
+
     /**
      * Retrieves a collection of Profiles from Mollie.
      *
@@ -105,4 +115,6 @@ class ProfileEndpoint extends \Mollie\Api\Endpoints\CollectionEndpointAbstract
     {
         return $this->rest_list($from, $limit, $parameters);
     }
+
+
 }

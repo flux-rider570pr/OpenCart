@@ -2,10 +2,10 @@
 
 namespace Mollie\Api;
 
-use _PhpScoper5e55118e73ab9\GuzzleHttp\Client;
-use _PhpScoper5e55118e73ab9\GuzzleHttp\ClientInterface;
-use _PhpScoper5e55118e73ab9\GuzzleHttp\Exception\GuzzleException;
-use _PhpScoper5e55118e73ab9\GuzzleHttp\Psr7\Request;
+use GuzzleHttp\Client;
+use GuzzleHttp\ClientInterface;
+use GuzzleHttp\Exception\GuzzleException;
+use GuzzleHttp\Psr7\Request;
 use Mollie\Api\Endpoints\ChargebackEndpoint;
 use Mollie\Api\Endpoints\CustomerEndpoint;
 use Mollie\Api\Endpoints\CustomerPaymentsEndpoint;
@@ -32,22 +32,26 @@ use Mollie\Api\Endpoints\SubscriptionEndpoint;
 use Mollie\Api\Endpoints\WalletEndpoint;
 use Mollie\Api\Exceptions\ApiException;
 use Mollie\Api\Exceptions\IncompatiblePlatform;
-use _PhpScoper5e55118e73ab9\Psr\Http\Message\ResponseInterface;
-use _PhpScoper5e55118e73ab9\Psr\Http\Message\StreamInterface;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\StreamInterface;
+
 class MollieApiClient
 {
     /**
      * Version of our client.
      */
-    const CLIENT_VERSION = '2.17.0';
+    const CLIENT_VERSION = "2.21.0";
+
     /**
      * Endpoint of the remote API.
      */
     const API_ENDPOINT = "https://api.mollie.com";
+
     /**
      * Version of the remote API.
      */
     const API_VERSION = "v2";
+
     /**
      * HTTP Methods
      */
@@ -55,170 +59,201 @@ class MollieApiClient
     const HTTP_POST = "POST";
     const HTTP_DELETE = "DELETE";
     const HTTP_PATCH = "PATCH";
+
     /**
      * HTTP status codes
      */
     const HTTP_NO_CONTENT = 204;
+
     /**
      * Default response timeout (in seconds).
      */
     const TIMEOUT = 10;
+
     /**
      * @var ClientInterface
      */
     protected $httpClient;
+
     /**
      * @var string
      */
     protected $apiEndpoint = self::API_ENDPOINT;
+
     /**
      * RESTful Payments resource.
      *
      * @var PaymentEndpoint
      */
     public $payments;
+
     /**
      * RESTful Methods resource.
      *
      * @var MethodEndpoint
      */
     public $methods;
+
     /**
      * @var ProfileMethodEndpoint
      */
     public $profileMethods;
+
     /**
      * RESTful Customers resource.
      *
      * @var CustomerEndpoint
      */
     public $customers;
+
     /**
      * RESTful Customer payments resource.
      *
      * @var CustomerPaymentsEndpoint
      */
     public $customerPayments;
+
     /**
      * @var SettlementsEndpoint
      */
     public $settlements;
+
     /**
      * RESTful Subscription resource.
      *
      * @var SubscriptionEndpoint
      */
     public $subscriptions;
+
     /**
      * RESTful Mandate resource.
      *
      * @var MandateEndpoint
      */
     public $mandates;
+
     /**
      * @var ProfileEndpoint
      */
     public $profiles;
+
     /**
      * RESTful Organization resource.
      *
      * @var OrganizationEndpoint
      */
     public $organizations;
+
     /**
      * RESTful Permission resource.
      *
      * @var PermissionEndpoint
      */
     public $permissions;
+
     /**
      * RESTful Invoice resource.
      *
      * @var InvoiceEndpoint
      */
     public $invoices;
+
     /**
      * RESTful Onboarding resource.
      *
      * @var OnboardingEndpoint
      */
     public $onboarding;
+
     /**
      * RESTful Order resource.
      *
      * @var OrderEndpoint
      */
     public $orders;
+
     /**
      * RESTful OrderLine resource.
      *
      * @var OrderLineEndpoint
      */
     public $orderLines;
+
     /**
      * RESTful OrderPayment resource.
      *
      * @var OrderPaymentEndpoint
      */
     public $orderPayments;
+
     /**
      * RESTful Shipment resource.
      *
      * @var ShipmentEndpoint
      */
     public $shipments;
+
     /**
      * RESTful Refunds resource.
      *
      * @var RefundEndpoint
      */
     public $refunds;
+
     /**
      * RESTful Payment Refunds resource.
      *
      * @var PaymentRefundEndpoint
      */
     public $paymentRefunds;
+
     /**
      * RESTful Payment Captures resource.
      *
      * @var PaymentCaptureEndpoint
      */
     public $paymentCaptures;
+
     /**
      * RESTful Chargebacks resource.
      *
      * @var ChargebackEndpoint
      */
     public $chargebacks;
+
     /**
      * RESTful Payment Chargebacks resource.
      *
      * @var PaymentChargebackEndpoint
      */
     public $paymentChargebacks;
+
     /**
      * RESTful Order Refunds resource.
      *
      * @var OrderRefundEndpoint
      */
     public $orderRefunds;
+
     /**
      * Manages Wallet requests
      *
      * @var WalletEndpoint
      */
     public $wallets;
+
     /**
      * @var string
      */
     protected $apiKey;
+
     /**
      * True if an OAuth access token is set as API key.
      *
      * @var bool
      */
     protected $oauthAccess;
+
     /**
      * @var array
      */
@@ -227,48 +262,64 @@ class MollieApiClient
      * @var int
      */
     protected $lastHttpResponseStatusCode;
+
     /**
      * @param ClientInterface $httpClient
      *
      * @throws IncompatiblePlatform
      */
-    public function __construct(\_PhpScoper5e55118e73ab9\GuzzleHttp\ClientInterface $httpClient = null)
+    public function __construct(ClientInterface $httpClient = null)
     {
-        $this->httpClient = $httpClient ? $httpClient : new \_PhpScoper5e55118e73ab9\GuzzleHttp\Client([\_PhpScoper5e55118e73ab9\GuzzleHttp\RequestOptions::VERIFY => \_PhpScoper5e55118e73ab9\Composer\CaBundle\CaBundle::getBundledCaBundlePath(), \_PhpScoper5e55118e73ab9\GuzzleHttp\RequestOptions::TIMEOUT => self::TIMEOUT]);
-        $compatibilityChecker = new \Mollie\Api\CompatibilityChecker();
+        $this->httpClient = $httpClient ?
+            $httpClient :
+            new Client([
+                \GuzzleHttp\RequestOptions::VERIFY => \Composer\CaBundle\CaBundle::getBundledCaBundlePath(),
+                \GuzzleHttp\RequestOptions::TIMEOUT => self::TIMEOUT,
+            ]);
+
+        $compatibilityChecker = new CompatibilityChecker();
         $compatibilityChecker->checkCompatibility();
+
         $this->initializeEndpoints();
+
         $this->addVersionString("Mollie/" . self::CLIENT_VERSION);
-        $this->addVersionString("PHP/" . \phpversion());
-        $this->addVersionString("Guzzle/" . \_PhpScoper5e55118e73ab9\GuzzleHttp\ClientInterface::VERSION);
+        $this->addVersionString("PHP/" . phpversion());
+
+        if(defined('\GuzzleHttp\ClientInterface::MAJOR_VERSION')) { // Guzzle 7
+            $this->addVersionString("Guzzle/" . ClientInterface::MAJOR_VERSION);
+        } elseif (defined('\GuzzleHttp\ClientInterface::VERSION')) { // Before Guzzle 7
+            $this->addVersionString("Guzzle/" . ClientInterface::VERSION);
+        }
     }
+
     public function initializeEndpoints()
     {
-        $this->payments = new \Mollie\Api\Endpoints\PaymentEndpoint($this);
-        $this->methods = new \Mollie\Api\Endpoints\MethodEndpoint($this);
-        $this->profileMethods = new \Mollie\Api\Endpoints\ProfileMethodEndpoint($this);
-        $this->customers = new \Mollie\Api\Endpoints\CustomerEndpoint($this);
-        $this->settlements = new \Mollie\Api\Endpoints\SettlementsEndpoint($this);
-        $this->subscriptions = new \Mollie\Api\Endpoints\SubscriptionEndpoint($this);
-        $this->customerPayments = new \Mollie\Api\Endpoints\CustomerPaymentsEndpoint($this);
-        $this->mandates = new \Mollie\Api\Endpoints\MandateEndpoint($this);
-        $this->invoices = new \Mollie\Api\Endpoints\InvoiceEndpoint($this);
-        $this->permissions = new \Mollie\Api\Endpoints\PermissionEndpoint($this);
-        $this->profiles = new \Mollie\Api\Endpoints\ProfileEndpoint($this);
-        $this->onboarding = new \Mollie\Api\Endpoints\OnboardingEndpoint($this);
-        $this->organizations = new \Mollie\Api\Endpoints\OrganizationEndpoint($this);
-        $this->orders = new \Mollie\Api\Endpoints\OrderEndpoint($this);
-        $this->orderLines = new \Mollie\Api\Endpoints\OrderLineEndpoint($this);
-        $this->orderPayments = new \Mollie\Api\Endpoints\OrderPaymentEndpoint($this);
-        $this->orderRefunds = new \Mollie\Api\Endpoints\OrderRefundEndpoint($this);
-        $this->shipments = new \Mollie\Api\Endpoints\ShipmentEndpoint($this);
-        $this->refunds = new \Mollie\Api\Endpoints\RefundEndpoint($this);
-        $this->paymentRefunds = new \Mollie\Api\Endpoints\PaymentRefundEndpoint($this);
-        $this->paymentCaptures = new \Mollie\Api\Endpoints\PaymentCaptureEndpoint($this);
-        $this->chargebacks = new \Mollie\Api\Endpoints\ChargebackEndpoint($this);
-        $this->paymentChargebacks = new \Mollie\Api\Endpoints\PaymentChargebackEndpoint($this);
-        $this->wallets = new \Mollie\Api\Endpoints\WalletEndpoint($this);
+        $this->payments = new PaymentEndpoint($this);
+        $this->methods = new MethodEndpoint($this);
+        $this->profileMethods = new ProfileMethodEndpoint($this);
+        $this->customers = new CustomerEndpoint($this);
+        $this->settlements = new SettlementsEndpoint($this);
+        $this->subscriptions = new SubscriptionEndpoint($this);
+        $this->customerPayments = new CustomerPaymentsEndpoint($this);
+        $this->mandates = new MandateEndpoint($this);
+        $this->invoices = new InvoiceEndpoint($this);
+        $this->permissions = new PermissionEndpoint($this);
+        $this->profiles = new ProfileEndpoint($this);
+        $this->onboarding = new OnboardingEndpoint($this);
+        $this->organizations = new OrganizationEndpoint($this);
+        $this->orders = new OrderEndpoint($this);
+        $this->orderLines = new OrderLineEndpoint($this);
+        $this->orderPayments = new OrderPaymentEndpoint($this);
+        $this->orderRefunds = new OrderRefundEndpoint($this);
+        $this->shipments = new ShipmentEndpoint($this);
+        $this->refunds = new RefundEndpoint($this);
+        $this->paymentRefunds = new PaymentRefundEndpoint($this);
+        $this->paymentCaptures = new PaymentCaptureEndpoint($this);
+        $this->chargebacks = new ChargebackEndpoint($this);
+        $this->paymentChargebacks = new PaymentChargebackEndpoint($this);
+        $this->wallets = new WalletEndpoint($this);
     }
+
     /**
      * @param string $url
      *
@@ -276,9 +327,10 @@ class MollieApiClient
      */
     public function setApiEndpoint($url)
     {
-        $this->apiEndpoint = \rtrim(\trim($url), '/');
+        $this->apiEndpoint = rtrim(trim($url), '/');
         return $this;
     }
+
     /**
      * @return string
      */
@@ -286,6 +338,7 @@ class MollieApiClient
     {
         return $this->apiEndpoint;
     }
+
     /**
      * @param string $apiKey The Mollie API key, starting with 'test_' or 'live_'
      *
@@ -294,14 +347,17 @@ class MollieApiClient
      */
     public function setApiKey($apiKey)
     {
-        $apiKey = \trim($apiKey);
-        if (!\preg_match('/^(live|test)_\\w{30,}$/', $apiKey)) {
-            throw new \Mollie\Api\Exceptions\ApiException("Invalid API key: '{$apiKey}'. An API key must start with 'test_' or 'live_' and must be at least 30 characters long.");
+        $apiKey = trim($apiKey);
+
+        if (!preg_match('/^(live|test)_\w{30,}$/', $apiKey)) {
+            throw new ApiException("Invalid API key: '{$apiKey}'. An API key must start with 'test_' or 'live_' and must be at least 30 characters long.");
         }
+
         $this->apiKey = $apiKey;
-        $this->oauthAccess = \false;
+        $this->oauthAccess = false;
         return $this;
     }
+
     /**
      * @param string $accessToken OAuth access token, starting with 'access_'
      *
@@ -310,14 +366,17 @@ class MollieApiClient
      */
     public function setAccessToken($accessToken)
     {
-        $accessToken = \trim($accessToken);
-        if (!\preg_match('/^access_\\w+$/', $accessToken)) {
-            throw new \Mollie\Api\Exceptions\ApiException("Invalid OAuth access token: '{$accessToken}'. An access token must start with 'access_'.");
+        $accessToken = trim($accessToken);
+
+        if (!preg_match('/^access_\w+$/', $accessToken)) {
+            throw new ApiException("Invalid OAuth access token: '{$accessToken}'. An access token must start with 'access_'.");
         }
+
         $this->apiKey = $accessToken;
-        $this->oauthAccess = \true;
+        $this->oauthAccess = true;
         return $this;
     }
+
     /**
      * Returns null if no API key has been set yet.
      *
@@ -327,6 +386,7 @@ class MollieApiClient
     {
         return $this->oauthAccess;
     }
+
     /**
      * @param string $versionString
      *
@@ -334,9 +394,10 @@ class MollieApiClient
      */
     public function addVersionString($versionString)
     {
-        $this->versionStrings[] = \str_replace([" ", "\t", "\n", "\r"], '-', $versionString);
+        $this->versionStrings[] = str_replace([" ", "\t", "\n", "\r"], '-', $versionString);
         return $this;
     }
+
     /**
      * Perform an http call. This method is used by the resource specific classes. Please use the $payments property to
      * perform operations on payments.
@@ -353,8 +414,10 @@ class MollieApiClient
     public function performHttpCall($httpMethod, $apiMethod, $httpBody = null)
     {
         $url = $this->apiEndpoint . "/" . self::API_VERSION . "/" . $apiMethod;
+
         return $this->performHttpCallToFullUrl($httpMethod, $url, $httpBody);
     }
+
     /**
      * Perform an http call to a full url. This method is used by the resource specific classes.
      *
@@ -373,52 +436,71 @@ class MollieApiClient
     public function performHttpCallToFullUrl($httpMethod, $url, $httpBody = null)
     {
         if (empty($this->apiKey)) {
-            throw new \Mollie\Api\Exceptions\ApiException("You have not set an API key or OAuth access token. Please use setApiKey() to set the API key.");
+            throw new ApiException("You have not set an API key or OAuth access token. Please use setApiKey() to set the API key.");
         }
-        $userAgent = \implode(' ', $this->versionStrings);
+
+        $userAgent = implode(' ', $this->versionStrings);
+
         if ($this->usesOAuth()) {
             $userAgent .= " OAuth/2.0";
         }
-        $headers = ['Accept' => "application/json", 'Authorization' => "Bearer {$this->apiKey}", 'User-Agent' => $userAgent];
-        if (\function_exists("php_uname")) {
-            $headers['X-Mollie-Client-Info'] = \php_uname();
+
+        $headers = [
+            'Accept' => "application/json",
+            'Authorization' => "Bearer {$this->apiKey}",
+            'User-Agent' => $userAgent,
+        ];
+
+        if (function_exists("php_uname")) {
+            $headers['X-Mollie-Client-Info'] = php_uname();
         }
-        $request = new \_PhpScoper5e55118e73ab9\GuzzleHttp\Psr7\Request($httpMethod, $url, $headers, $httpBody);
+
+        $request = new Request($httpMethod, $url, $headers, $httpBody);
+
         try {
-            $response = $this->httpClient->send($request, ['http_errors' => \false]);
-        } catch (\_PhpScoper5e55118e73ab9\GuzzleHttp\Exception\GuzzleException $e) {
-            throw \Mollie\Api\Exceptions\ApiException::createFromGuzzleException($e);
+            $response = $this->httpClient->send($request, ['http_errors' => false]);
+        } catch (GuzzleException $e) {
+            throw ApiException::createFromGuzzleException($e);
         }
+
         if (!$response) {
-            throw new \Mollie\Api\Exceptions\ApiException("Did not receive API response.");
+            throw new ApiException("Did not receive API response.");
         }
+
         return $this->parseResponseBody($response);
     }
+
     /**
      * Parse the PSR-7 Response body
      *
      * @param ResponseInterface $response
-     * @return \stdClass|null   
+     * @return \stdClass|null
      * @throws ApiException
      */
-    private function parseResponseBody(\_PhpScoper5e55118e73ab9\Psr\Http\Message\ResponseInterface $response)
+    private function parseResponseBody(ResponseInterface $response)
     {
         $body = (string) $response->getBody();
         if (empty($body)) {
             if ($response->getStatusCode() === self::HTTP_NO_CONTENT) {
                 return null;
             }
-            throw new \Mollie\Api\Exceptions\ApiException("No response body found.");
+
+            throw new ApiException("No response body found.");
         }
-        $object = @\json_decode($body);
-        if (\json_last_error() !== \JSON_ERROR_NONE) {
-            throw new \Mollie\Api\Exceptions\ApiException("Unable to decode Mollie response: '{$body}'.");
+
+        $object = @json_decode($body);
+
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            throw new ApiException("Unable to decode Mollie response: '{$body}'.");
         }
+
         if ($response->getStatusCode() >= 400) {
-            throw \Mollie\Api\Exceptions\ApiException::createFromResponse($response);
+            throw ApiException::createFromResponse($response);
         }
+
         return $object;
     }
+
     /**
      * Serialization can be used for caching. Of course doing so can be dangerous but some like to live dangerously.
      *
@@ -436,6 +518,7 @@ class MollieApiClient
     {
         return ["apiEndpoint"];
     }
+
     /**
      * When unserializing a collection or a resource, this class should restore itself.
      *
